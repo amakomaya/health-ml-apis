@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  ai-server:
+    build: .
+    container_name: multi_model_api
+    volumes:
+      # Maps the './models' folder on your server to '/app/models' in the container
+      - ./models:/app/models
+    ports:
+      - "8060:8060"
+    restart: unless-stopped
+    # Uncomment below if your server has an NVIDIA GPU
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
